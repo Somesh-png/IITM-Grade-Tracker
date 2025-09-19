@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIT Madras Grade Tracker</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+        <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>IIT Madras Grade Tracker</h1>
+            <p class="subtitle">Track your eligibility and expected scores across all subjects</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="statistics">Statistics for Data Science</button>
+            <button class="tab-btn" data-tab="mathematics">Mathematics for Data Science I</button>
+            <button class="tab-btn" data-tab="computational">Computational Thinking</button>
+            <button class="tab-btn" data-tab="english">English</button>
+            <button class="tab-btn" data-tab="dashboard">Dashboard</button>
+        </nav>
+
+        <!-- Subject Content Tabs -->
+        <div id="statistics" class="tab-content active">
+            <div class="subject-container">
+                <h2>Statistics for Data Science</h2>
+                <div class="content-grid">
+                    <!-- Weekly Assignments Section -->
+                    <div class="card assignments-card">
+                        <div class="card__header">
+                
+
+                            <h3>Weekly Assignments (W1-W12)</h3>
+                            <button class="btn btn--sm btn--secondary clear-btn" data-subject="statistics">Clear All</button>
+                        </div>
+                        <div class="card__body">
+                            <div class="assignments-grid">
+                                <div class="assignment-group">
+                                    <label class="form-label">W1 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="1" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W2 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="2" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W3 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="3" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W4 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="4" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W5 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="5" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W6 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="6" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W7 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="7" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W8 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="8" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W9 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="9" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W10 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="10" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W11 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="11" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W12 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="12" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eligibility Status Section -->
+                    <div class="card eligibility-card">
+                        <div class="card__header">
+                            <h3>Eligibility Status</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>Quiz 1 (Oct 26, 2025)</h4>
+                                    <span class="status eligibility-status" id="quiz1-status-statistics">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 3 of first 4 assignments ≥ 40/100</p>
+                                <p class="eligibility-score">Current Average: <span id="quiz1-avg-statistics">0.00</span>/100</p>
+                                <p class="target-score" id="quiz1-target-statistics">Enter assignment scores to see targets</p>
+                            </div>
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>Quiz 2 (Nov 23, 2025)</h4>
+                                    <span class="status eligibility-status" id="quiz2-status-statistics">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 3 of first 8 assignments ≥ 40/100</p>
+                                <p class="eligibility-score">Current Average: <span id="quiz2-avg-statistics">0.00</span>/100</p>
+                                <p class="target-score" id="quiz2-target-statistics">Enter assignment scores to see targets</p>
+                            </div>
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>End Term (Dec 21, 2025)</h4>
+                                    <span class="status eligibility-status" id="endterm-status-statistics">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 5 of first 7 assignments ≥ 40/100 + Quiz attendance</p>
+                                <p class="eligibility-score">Current Average: <span id="endterm-avg-statistics">0.00</span>/100</p>
+                                <p class="target-score" id="endterm-target-statistics">Enter assignment scores to see targets</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz and Exam Scores Section -->
+                    <div class="card scores-card">
+                        <div class="card__header">
+                            <h3>Quiz & Exam Scores</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="scores-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Quiz 1 Score (0-100):</label>
+                                    <input type="number" class="form-control quiz-input" data-quiz="1" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Quiz 2 Score (0-100):</label>
+                                    <input type="number" class="form-control quiz-input" data-quiz="2" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Final Exam Score (0-100):</label>
+                                    <input type="number" class="form-control final-input" data-subject="statistics" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Bonus Marks (0-5):</label>
+                                    <input type="number" class="form-control bonus-input" data-subject="statistics" min="0" max="5" step="0.25" value="0">
+                                </div>
+                            </div>
+                            <div class="final-score">
+                                <h4>Final Course Score (T): <span id="final-score-statistics">0.00</span></h4>
+                                <p class="gaa-score">GAA (W1-W10 Average): <span id="gaa-statistics">0.00</span></p>
+                                <p class="grade">Grade: <span id="grade-statistics">U</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mathematics Tab -->
+        <div id="mathematics" class="tab-content">
+            <div class="subject-container">
+                <h2>Mathematics for Data Science I</h2>
+                <div class="content-grid">
+                    <!-- Weekly Assignments Section -->
+                    <div class="card assignments-card">
+                        <div class="card__header">
+                            <h3>Weekly Assignments (W1-W12)</h3>
+                            <button class="btn btn--sm btn--secondary clear-btn" data-subject="mathematics">Clear All</button>
+                        </div>
+                        <div class="card__body">
+                            <div class="assignments-grid">
+                                <div class="assignment-group">
+                                    <label class="form-label">W1 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="1" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W2 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="2" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W3 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="3" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W4 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="4" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W5 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="5" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W6 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="6" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W7 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="7" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W8 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="8" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W9 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="9" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W10 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="10" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W11 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="11" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W12 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="12" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eligibility Status Section -->
+                    <div class="card eligibility-card">
+                        <div class="card__header">
+                            <h3>Eligibility Status</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>Quiz 1 (Oct 26, 2025)</h4>
+                                    <span class="status eligibility-status" id="quiz1-status-mathematics">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 3 of first 4 assignments ≥ 40/100</p>
+                                <p class="eligibility-score">Current Average: <span id="quiz1-avg-mathematics">0.00</span>/100</p>
+                                <p class="target-score" id="quiz1-target-mathematics">Enter assignment scores to see targets</p>
+                            </div>
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>Quiz 2 (Nov 23, 2025)</h4>
+                                    <span class="status eligibility-status" id="quiz2-status-mathematics">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 3 of first 8 assignments ≥ 40/100</p>
+                                <p class="eligibility-score">Current Average: <span id="quiz2-avg-mathematics">0.00</span>/100</p>
+                                <p class="target-score" id="quiz2-target-mathematics">Enter assignment scores to see targets</p>
+                            </div>
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>End Term (Dec 21, 2025)</h4>
+                                    <span class="status eligibility-status" id="endterm-status-mathematics">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 5 of first 7 assignments ≥ 40/100 + Quiz attendance</p>
+                                <p class="eligibility-score">Current Average: <span id="endterm-avg-mathematics">0.00</span>/100</p>
+                                <p class="target-score" id="endterm-target-mathematics">Enter assignment scores to see targets</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz and Exam Scores Section -->
+                    <div class="card scores-card">
+                        <div class="card__header">
+                            <h3>Quiz & Exam Scores</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="scores-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Quiz 1 Score (0-100):</label>
+                                    <input type="number" class="form-control quiz-input" data-quiz="1" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Quiz 2 Score (0-100):</label>
+                                    <input type="number" class="form-control quiz-input" data-quiz="2" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Final Exam Score (0-100):</label>
+                                    <input type="number" class="form-control final-input" data-subject="mathematics" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Bonus Marks (0-5):</label>
+                                    <input type="number" class="form-control bonus-input" data-subject="mathematics" min="0" max="5" step="0.25" value="0">
+                                </div>
+                            </div>
+                            <div class="final-score">
+                                <h4>Final Course Score (T): <span id="final-score-mathematics">0.00</span></h4>
+                                <p class="gaa-score">GAA (W1-W10 Average): <span id="gaa-mathematics">0.00</span></p>
+                                <p class="grade">Grade: <span id="grade-mathematics">U</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Computational Tab -->
+        <div id="computational" class="tab-content">
+            <div class="subject-container">
+                <h2>Computational Thinking</h2>
+                <div class="content-grid">
+                    <!-- Weekly Assignments Section -->
+                    <div class="card assignments-card">
+                        <div class="card__header">
+                            <h3>Weekly Assignments (W1-W12)</h3>
+                            <button class="btn btn--sm btn--secondary clear-btn" data-subject="computational">Clear All</button>
+                        </div>
+                        <div class="card__body">
+                            <div class="assignments-grid">
+                                <div class="assignment-group">
+                                    <label class="form-label">W1 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="1" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W2 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="2" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W3 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="3" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W4 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="4" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W5 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="5" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W6 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="6" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W7 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="7" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W8 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="8" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W9 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="9" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W10 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="10" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W11 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="11" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W12 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="12" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eligibility Status Section -->
+                    <div class="card eligibility-card">
+                        <div class="card__header">
+                            <h3>Eligibility Status</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>Quiz 1 (Oct 26, 2025)</h4>
+                                    <span class="status eligibility-status" id="quiz1-status-computational">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 3 of first 4 assignments ≥ 40/100</p>
+                                <p class="eligibility-score">Current Average: <span id="quiz1-avg-computational">0.00</span>/100</p>
+                                <p class="target-score" id="quiz1-target-computational">Enter assignment scores to see targets</p>
+                            </div>
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>Quiz 2 (Nov 23, 2025)</h4>
+                                    <span class="status eligibility-status" id="quiz2-status-computational">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 3 of first 8 assignments ≥ 40/100</p>
+                                <p class="eligibility-score">Current Average: <span id="quiz2-avg-computational">0.00</span>/100</p>
+                                <p class="target-score" id="quiz2-target-computational">Enter assignment scores to see targets</p>
+                            </div>
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>End Term (Dec 21, 2025)</h4>
+                                    <span class="status eligibility-status" id="endterm-status-computational">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 5 of first 7 assignments ≥ 40/100 + Quiz attendance</p>
+                                <p class="eligibility-score">Current Average: <span id="endterm-avg-computational">0.00</span>/100</p>
+                                <p class="target-score" id="endterm-target-computational">Enter assignment scores to see targets</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz and Exam Scores Section -->
+                    <div class="card scores-card">
+                        <div class="card__header">
+                            <h3>Quiz & Exam Scores</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="scores-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Quiz 1 Score (0-100):</label>
+                                    <input type="number" class="form-control quiz-input" data-quiz="1" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Quiz 2 Score (0-100):</label>
+                                    <input type="number" class="form-control quiz-input" data-quiz="2" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Final Exam Score (0-100):</label>
+                                    <input type="number" class="form-control final-input" data-subject="computational" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Bonus Marks (0-5):</label>
+                                    <input type="number" class="form-control bonus-input" data-subject="computational" min="0" max="5" step="0.25" value="0">
+                                </div>
+                            </div>
+                            <div class="final-score">
+                                <h4>Final Course Score (T): <span id="final-score-computational">0.00</span></h4>
+                                <p class="gaa-score">GAA (W1-W10 Average): <span id="gaa-computational">0.00</span></p>
+                                <p class="grade">Grade: <span id="grade-computational">U</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- English Tab -->
+        <div id="english" class="tab-content">
+            <div class="subject-container">
+                <h2>English</h2>
+                <div class="content-grid">
+                    <!-- Weekly Assignments Section -->
+                    <div class="card assignments-card">
+                        <div class="card__header">
+                            <h3>Weekly Assignments (W1-W12)</h3>
+                            <button class="btn btn--sm btn--secondary clear-btn" data-subject="english">Clear All</button>
+                        </div>
+                        <div class="card__body">
+                            <div class="assignments-grid">
+                                <div class="assignment-group">
+                                    <label class="form-label">W1 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="1" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W2 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="2" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W3 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="3" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W4 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="4" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W5 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="5" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W6 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="6" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W7 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="7" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W8 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="8" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W9 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="9" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W10 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="10" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W11 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="11" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="assignment-group">
+                                    <label class="form-label">W12 (0-100):</label>
+                                    <input type="number" class="form-control assignment-input" data-week="12" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eligibility Status Section -->
+                    <div class="card eligibility-card">
+                        <div class="card__header">
+                            <h3>Eligibility Status</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>Quiz 1 (Oct 26, 2025)</h4>
+                                    <span class="status eligibility-status" id="quiz1-status-english">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 3 of first 4 assignments ≥ 40/100</p>
+                                <p class="eligibility-score">Current Average: <span id="quiz1-avg-english">0.00</span>/100</p>
+                                <p class="target-score" id="quiz1-target-english">Enter assignment scores to see targets</p>
+                            </div>
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>Quiz 2 (Nov 23, 2025)</h4>
+                                    <span class="status eligibility-status" id="quiz2-status-english">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 3 of first 8 assignments ≥ 40/100</p>
+                                <p class="eligibility-score">Current Average: <span id="quiz2-avg-english">0.00</span>/100</p>
+                                <p class="target-score" id="quiz2-target-english">Enter assignment scores to see targets</p>
+                            </div>
+                            <div class="eligibility-item">
+                                <div class="eligibility-header">
+                                    <h4>End Term (Dec 21, 2025)</h4>
+                                    <span class="status eligibility-status" id="endterm-status-english">NOT ELIGIBLE</span>
+                                </div>
+                                <p class="eligibility-desc">Best 5 of first 7 assignments ≥ 40/100 + Quiz attendance</p>
+                                <p class="eligibility-score">Current Average: <span id="endterm-avg-english">0.00</span>/100</p>
+                                <p class="target-score" id="endterm-target-english">Enter assignment scores to see targets</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz and Exam Scores Section -->
+                    <div class="card scores-card">
+                        <div class="card__header">
+                            <h3>Quiz & Exam Scores</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="scores-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Quiz 1 Score (0-100):</label>
+                                    <input type="number" class="form-control quiz-input" data-quiz="1" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Quiz 2 Score (0-100):</label>
+                                    <input type="number" class="form-control quiz-input" data-quiz="2" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Final Exam Score (0-100):</label>
+                                    <input type="number" class="form-control final-input" data-subject="english" min="0" max="100" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Bonus Marks (0-5):</label>
+                                    <input type="number" class="form-control bonus-input" data-subject="english" min="0" max="5" step="0.25" value="0">
+                                </div>
+                            </div>
+                            <div class="final-score">
+                                <h4>Final Course Score (T): <span id="final-score-english">0.00</span></h4>
+                                <p class="gaa-score">GAA (W1-W10 Average): <span id="gaa-english">0.00</span></p>
+                                <p class="grade">Grade: <span id="grade-english">U</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content">
+            <div class="dashboard-container">
+                <h2>Dashboard - All Subjects Overview</h2>
+                <div class="dashboard-grid">
+                    <div class="card dashboard-summary">
+                        <div class="card__header">
+                            <h3>Overall Progress Summary</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="summary-stats">
+                                <div class="stat-item">
+                                    <h4>Quiz 1 Eligible</h4>
+                                    <span class="stat-value" id="quiz1-eligible-count">0/4</span>
+                                </div>
+                                <div class="stat-item">
+                                    <h4>Quiz 2 Eligible</h4>
+                                    <span class="stat-value" id="quiz2-eligible-count">0/4</span>
+                                </div>
+                                <div class="stat-item">
+                                    <h4>End Term Eligible</h4>
+                                    <span class="stat-value" id="endterm-eligible-count">0/4</span>
+                                </div>
+                                <div class="stat-item">
+                                    <h4>Average Grade</h4>
+                                    <span class="stat-value" id="average-grade">U</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card subject-breakdown">
+                        <div class="card__header">
+                            <h3>Subject-wise Breakdown</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="subject-row">
+                                <span class="subject-name">Statistics for Data Science</span>
+                                <div class="eligibility-badges">
+                                    <span class="badge quiz1-badge" id="dash-quiz1-statistics">Q1: NOT ELIGIBLE</span>
+                                    <span class="badge quiz2-badge" id="dash-quiz2-statistics">Q2: NOT ELIGIBLE</span>
+                                    <span class="badge endterm-badge" id="dash-endterm-statistics">ET: NOT ELIGIBLE</span>
+                                    <span class="badge grade-badge" id="dash-grade-statistics">U</span>
+                                </div>
+                            </div>
+                            <div class="subject-row">
+                                <span class="subject-name">Mathematics for Data Science I</span>
+                                <div class="eligibility-badges">
+                                    <span class="badge quiz1-badge" id="dash-quiz1-mathematics">Q1: NOT ELIGIBLE</span>
+                                    <span class="badge quiz2-badge" id="dash-quiz2-mathematics">Q2: NOT ELIGIBLE</span>
+                                    <span class="badge endterm-badge" id="dash-endterm-mathematics">ET: NOT ELIGIBLE</span>
+                                    <span class="badge grade-badge" id="dash-grade-mathematics">U</span>
+                                </div>
+                            </div>
+                            <div class="subject-row">
+                                <span class="subject-name">Computational Thinking</span>
+                                <div class="eligibility-badges">
+                                    <span class="badge quiz1-badge" id="dash-quiz1-computational">Q1: NOT ELIGIBLE</span>
+                                    <span class="badge quiz2-badge" id="dash-quiz2-computational">Q2: NOT ELIGIBLE</span>
+                                    <span class="badge endterm-badge" id="dash-endterm-computational">ET: NOT ELIGIBLE</span>
+                                    <span class="badge grade-badge" id="dash-grade-computational">U</span>
+                                </div>
+                            </div>
+                            <div class="subject-row">
+                                <span class="subject-name">English</span>
+                                <div class="eligibility-badges">
+                                    <span class="badge quiz1-badge" id="dash-quiz1-english">Q1: NOT ELIGIBLE</span>
+                                    <span class="badge quiz2-badge" id="dash-quiz2-english">Q2: NOT ELIGIBLE</span>
+                                    <span class="badge endterm-badge" id="dash-endterm-english">ET: NOT ELIGIBLE</span>
+                                    <span class="badge grade-badge" id="dash-grade-english">U</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card actions-card">
+                        <div class="card__header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="card__body">
+                            <button class="btn btn--secondary btn--full-width" id="export-data">Export All Data</button>
+                            <button class="btn btn--outline btn--full-width" id="reset-all">Reset All Data</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
